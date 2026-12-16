@@ -60,7 +60,8 @@ nav .btn{min-height:44px;padding:10px 16px;font-size:15px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .hero .small{margin-top:20px;font-size:14px;color:#a9b8c8}
 .hero .art img{width:100%;max-width:500px;margin-inline:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .art{order:-1}.hero .art img{max-width:280px}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .art{order:-1}.hero .art img{max-width:240px}.hero.band{padding-top:32px}}
+@media(max-width:560px){.ctas{display:grid;grid-template-columns:1fr}.ctas .btn{width:100%}.tag{font-size:13px;letter-spacing:.04em}.tag .sep{display:none}.tag .l2{display:block}.pains{margin-top:28px}.name .good{text-align:left}}
 
 .why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .why h2{margin-bottom:18px}
@@ -124,6 +125,8 @@ footer .b{display:flex;align-items:center;gap:12px;font:800 17px var(--slab);col
 footer .b img{width:40px;height:40px;border-radius:50%}
 footer p{font-size:14px}
 footer a{color:var(--moon)}
+@media(max-width:560px){.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.socials a{justify-content:center;padding-inline:8px}}
+html{background:var(--navy)}
 </style>
 </head>
 <body>
@@ -145,7 +148,7 @@ footer a{color:var(--moon)}
   <svg class="stars" id="stars" aria-hidden="true"></svg>
   <div class="wrap">
     <div>
-      <p class="tag">Baseball and softball, T-ball to high school</p>
+      <p class="tag">Baseball and softball<span class="sep">, </span><span class="l2">T-ball to high school</span></p>
       <h1>Everyone who cares about your player, finally on one team.</h1>
       <p class="lede">Parents, coaches and trainers pour time and heart into every ballplayer. Till Dark is bringing all of that effort together around the kid at the center, so it adds up to the player they're working to become.</p>
       <div class="ctas">
@@ -167,7 +170,7 @@ footer a{color:var(--moon)}
       <p class="lede muted">Today's ballplayer might have a rec team, a travel team, a school team, a hitting coach, a pitching coach and a strength coach, all in the same year. Everyone cares. Almost no one is on the same page.</p>
     </div>
     <div class="ring">
-      <svg id="ring" viewBox="-130 -20 860 650" role="img" aria-label="A player at the center, surrounded by family, rec coach, travel coach, school coach, hitting trainer, pitching coach and strength coach, each connected only by a broken line."></svg>
+      <svg id="ring" viewBox="-130 -20 860 625" role="img" aria-label="A player at the center, surrounded by family, rec coach, travel coach, school coach, hitting trainer, pitching coach and strength coach, each connected only by a broken line."></svg>
     </div>
   </div>
   <div class="wrap pains" id="pains"></div>
