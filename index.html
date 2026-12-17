@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Till Dark</title>
-<meta name="claude:search" content="A vision-first landing page for Till Dark, a coming-soon player development company for baseball and softball. It explains the problem of many coaches, trainers and parents working on the same kid without seeing each other's work, who Till Dark is for, its mission and beliefs, and the story behind the name, with a night-sky ballpark look in navy and amber. Visitors can follow along on social media; there is no sign-up form.">
+<meta name="claude:search" content="A vision-first landing page for Till Dark, a coming-soon player development company for baseball and softball. It explains the problem of many coaches, trainers and parents working on the same kid without seeing each other's work, who Till Dark is for, its mission and beliefs, and the story behind the name, with a night-sky ballpark look in navy and amber. Visitors can join an email waitlist (email plus an optional role, sent to Loops) or follow along on social media.">
 <meta name="description" content="Everyone who cares about your player, finally on one team. Till Dark is a player development company for baseball and softball, coming soon.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -133,6 +133,29 @@ nav .btn{min-height:44px;padding:10px 16px;font-size:15px}
 .name p{color:#dfe7f0}
 .name p+p{margin-top:14px}
 .name .good{font:400 clamp(24px,3vw,34px)/1.2 var(--disp);color:var(--amber);letter-spacing:.03em;margin-top:22px}
+.join{background:#0a2a48;border:1px solid #1e4569;border-radius:16px;padding:clamp(22px,3vw,36px);scroll-margin-top:84px}
+.join h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px;color:var(--cream)}
+.join>p{color:#cdd9e6}
+.wl{display:grid;gap:12px;margin-top:20px}
+.wl label{display:block;font-size:14px;font-weight:600;color:#cdd9e6;margin-bottom:6px}
+.wl label span{font-weight:400;color:#a9b8c8}
+.wl input,.wl select{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border-radius:10px;border:1.5px solid #3a6488;background:#001b34;color:var(--cream);font:16px var(--sans)}
+.wl select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238fb3d6' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.wl input::placeholder{color:#7f93a8}
+.wl input:focus,.wl select:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber)}
+.wl .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.wl .row{grid-template-columns:1fr}}
+.wl .btn{width:100%}
+.wl .btn[disabled]{opacity:.7;cursor:progress}
+.wl .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wl-msg:empty{display:none}
+.wl-msg{margin:0;font-weight:600;font-size:15px}
+.wl-msg.ok{color:var(--amber)}.wl-msg.err{color:#ffb4a8}
+.fine{font-size:13.5px;line-height:1.5;color:#a9b8c8;margin:4px 0 0}
+.join .alt{margin-top:26px;padding-top:20px;border-top:1px solid #1e4569}
+.join .alt p{margin:0;font-size:14px;color:#a9b8c8}
+.join .socials{margin-top:12px}
+.done h3{color:var(--amber)}
 .follow{background:#0a2a48;border:1px solid #1e4569;border-radius:16px;padding:clamp(22px,3vw,36px)}
 .follow h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px;color:var(--cream)}
 .follow p{color:#cdd9e6}
@@ -167,7 +190,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#mission">What we believe</a>
       <a href="#name">The name</a>
     </div>
-    <a class="btn pri" href="#follow">Follow along</a>
+    <a class="btn pri" href="#join">Join the waitlist</a>
   </div>
 </nav>
 
@@ -179,7 +202,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1>Everyone who cares about your player, finally on one team.</h1>
       <p class="lede">Parents, coaches and trainers pour time and heart into every ballplayer. Till Dark is bringing all of that effort together around the kid at the center, so it adds up to the player they're working to become.</p>
       <div class="ctas">
-        <a class="btn pri" href="#follow">Follow along</a>
+        <a class="btn pri" href="#join">Join the waitlist</a>
       </div>
       <p class="small">Coming soon, for players, families and coaches.</p>
     </div>
@@ -235,11 +258,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>That's where the work happens, and that's the love of the game we want to protect. And every coach knows the rule for when it's finally time to go home:</p>
       <p class="good">End on a good one.</p>
     </div>
-    <div class="follow" id="follow">
-      <h3>We're building it now.</h3>
-      <p>Till Dark is early. We're working closely with a small group of families and coaches to get it right before we share more. Follow along to see where it goes.</p>
-      <div class="socials" id="socials"></div>
-      <p class="handle">@tilldarkapp everywhere</p>
+    <div class="join" id="join">
+      <div id="wl-wrap">
+        <h3>We're building it now.</h3>
+        <p>Till Dark is early, and we're shaping it with a small group of families and coaches. Join the waitlist to hear when there's something to try, with an occasional note on how it's coming along.</p>
+        <form class="wl" id="wl" novalidate>
+          <div class="row">
+            <div>
+              <label for="wl-email">Email</label>
+              <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+            </div>
+            <div>
+              <label for="wl-role">I'm a <span>(optional)</span></label>
+              <select id="wl-role" name="userGroup">
+                <option value="">Choose one</option>
+                <option value="Parent">Parent or guardian</option>
+                <option value="Coach or trainer">Coach or trainer</option>
+                <option value="Player 13+">Player, 13 or older</option>
+                <option value="Organization">Program or organization</option>
+              </select>
+            </div>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="wl-website">Website</label><input id="wl-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="btn pri" type="submit">Join the waitlist</button>
+          <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+          <p class="fine">For adults and players 13 and up. If your player is younger, sign up as their parent. We'll only email you about Till Dark, we never sell your information, and you can unsubscribe anytime.</p>
+        </form>
+      </div>
+      <div class="alt" id="follow">
+        <p>Or follow along @tilldarkapp</p>
+        <div class="socials" id="socials"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -345,6 +394,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     ['Threads', 'https://www.threads.net/@tilldarkapp']
   ];
   document.getElementById('socials').innerHTML = socials.map(([n, u]) => `<a href="${u}" rel="noopener">${n}</a>`).join('');
+}
+{
+  // Loops form endpoint ID: Loops > Forms > your form > Settings > "Form Endpoint" (the last part of that URL).
+  const LOOPS_FORM_ID = 'cmxrv5px803ur0k3ktmp9ufqy';
+  const LOOPS_LIST_ID = 'cmxrvtz5834ld0kzmf4ye46hd'; // Waitlist (public list)
+  const f = document.getElementById('wl'), msg = document.getElementById('wl-msg'), btn = f.querySelector('button');
+  const say = (t, c) => { msg.textContent = t; msg.className = 'wl-msg ' + (c || ''); };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = f.email.value.trim(), role = f.userGroup.value;
+    if (f.website.value) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Please enter a valid email address.', 'err'); f.email.focus(); return; }
+    if (!LOOPS_FORM_ID) { say('Preview only: the waitlist isn\u2019t connected yet, so nothing was sent.', 'err'); return; }
+    btn.disabled = true; say('Adding you\u2026');
+    const body = new URLSearchParams({ email, source: 'tilldark.app', mailingLists: LOOPS_LIST_ID });
+    if (role) body.set('userGroup', role);
+    try {
+      const r = await fetch('https://app.loops.so/api/newsletter-form/' + LOOPS_FORM_ID, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+      if (r.status === 429) throw new Error('Too many tries just now. Please wait a minute and try again.');
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.success) throw new Error(d.message || 'Something went wrong. Please try again.');
+      (window.dataLayer = window.dataLayer || []).push({ event: 'waitlist_signup', signup_role: role || 'unspecified' });
+      document.getElementById('wl-wrap').innerHTML = '<div class="done" tabindex="-1" id="wl-done"><h3>You\u2019re on the list.</h3><p>Thanks for being here early. We\u2019ll be in touch as Till Dark comes together. Until then, play till dark, and end on a good one.</p></div>';
+      document.getElementById('wl-done').focus();
+    } catch (err) { say(err.message, 'err'); btn.disabled = false; }
+  });
 }
 </script>
 </body>
