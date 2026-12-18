@@ -172,6 +172,45 @@ footer p{font-size:14px}
 footer a{color:var(--moon)}
 @media(max-width:560px){.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.socials a{justify-content:center;padding-inline:8px}}
 html{background:var(--navy)}
+
+.look{background:var(--navy);color:var(--cream)}
+.look .head{max-width:760px;margin-bottom:clamp(36px,5vw,60px)}
+.look .lbl{color:var(--amber)}
+.look .head p.lede{color:#dfe7f0;margin-top:16px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.shot{display:grid;gap:18px;justify-items:center}
+.shot figcaption{text-align:center;max-width:32ch;position:relative}
+.shot figcaption h3{color:var(--cream);margin-bottom:6px}
+.shot figcaption p{color:#cdd9e6;font-size:15.5px}
+.shot{margin:0}
+.phone{width:100%;max-width:300px;aspect-ratio:300/600;-webkit-mask-image:linear-gradient(to bottom,#000 42%,transparent 92%);mask-image:linear-gradient(to bottom,#000 42%,transparent 92%);margin-bottom:-70px;border-radius:34px;border:8px solid #0d2236;background:#001b34;box-shadow:0 0 0 1px #1e4569,0 24px 60px rgba(0,0,0,.45);overflow:hidden;position:relative;font-family:var(--sans);font-size:13px;line-height:1.4;color:#fcf2e2}
+.phone .notch{width:86px;height:20px;border-radius:0 0 12px 12px;background:#0d2236;margin:0 auto 12px}
+.phone .in{padding:4px 14px;display:grid;gap:10px}
+.phone .samp{font-size:9.5px;letter-spacing:.08em;font-weight:700;color:#7f93a8;text-transform:uppercase;text-align:center}
+.phone .pw{display:flex;align-items:center;gap:10px}
+.phone .av{width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy);display:grid;place-items:center;font:800 15px var(--slab);flex:none}
+.phone .nm{font:800 16px/1.15 var(--slab)}
+.phone .sub{font-size:11.5px;color:#a9b8c8}
+.phone .card{background:#0a2a48;border:1px solid #1e4569;border-radius:10px;padding:10px 12px;display:grid;gap:5px}
+.phone .k{font-size:10px;letter-spacing:.07em;font-weight:700;text-transform:uppercase;color:#a9b8c8}
+.phone .t{font:700 14.5px/1.25 var(--slab)}
+.phone .m{font-size:11.5px;color:#a9b8c8}
+.phone .big{font:800 30px/1 var(--slab)}
+.phone .big small{font:600 12px var(--sans);color:#a9b8c8;margin-left:4px}
+.phone .pill{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.06em;background:var(--amber);color:var(--navy);border-radius:99px;padding:2px 7px;vertical-align:middle;margin-left:6px}
+.phone .coaches{display:flex;gap:4px;flex-wrap:wrap}
+.phone .c{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;background:#10385a;border-radius:99px;padding:4px 10px}
+.phone .c i{width:18px;height:18px;border-radius:50%;background:#8fb3d6;color:#001b34;display:grid;place-items:center;font:800 9px var(--sans);font-style:normal}
+.phone .ok{color:var(--amber);font-weight:700}
+.phone .bars{display:grid;gap:6px;margin-top:2px}
+.phone .bar{display:grid;grid-template-columns:96px 1fr 24px;align-items:center;gap:8px;font-size:11px;color:#cdd9e6}
+.phone .bar b{height:8px;border-radius:4px;background:#8fb3d6;display:block}
+.phone .bar span:last-child{text-align:right;font-weight:700;color:#fcf2e2}
+.phone .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:9.5px;color:#a9b8c8}
+.phone .wk em{font-style:normal;display:grid;place-items:center;height:22px;border-radius:50%;background:#10385a;color:#7f93a8;font-size:12px}
+.phone .wk em.s{background:var(--amber);color:var(--navy)}
+.look .note{margin-top:clamp(28px,4vw,44px);text-align:center;font-size:14px;color:#a9b8c8}
+@media(max-width:900px){.shots{grid-template-columns:1fr;gap:48px}.phone{max-width:280px}}
 </style>
 </head>
 <body>
@@ -223,6 +262,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
   <div class="wrap pains" id="pains"></div>
+</section>
+
+
+<section class="band look" id="look">
+  <div class="wrap">
+    <div class="head">
+      <p class="lbl">A first look</p>
+      <h2>Finally, the whole picture of your player.</h2>
+      <p class="lede">You drive to every field and pay for every lesson. Till Dark gives you one place to see what it's all adding up to. Here's an early peek.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot">
+        <div class="phone" aria-hidden="true"><div class="notch"></div><div class="in">
+          <div class="pw"><div class="av">J</div><div><div class="nm">Jordan, 10</div><div class="sub">Rec · Travel · Lessons · Strength</div></div></div>
+          <div class="card"><div class="k">Working on</div><div class="t">Load early, hands stay quiet</div><div class="m">Set by his hitting coach</div>
+            <div class="coaches"><span class="c">Hitting</span><span class="c">Travel</span><span class="c">Rec</span><span class="c">Family</span></div>
+            <div class="m"><span class="ok">Everyone is on board.</span></div></div>
+          <div class="card"><div class="k">Kudos · from his rec coach</div><div class="t">Great at-bat</div><div class="m">Fought off two tough pitches and put it in play hard.</div></div>
+          <div class="card"><div class="k">This week</div><div class="m">Tue · Hitting lesson</div><div class="m">Thu · Strength</div><div class="m">Sat · Travel game</div></div>
+        </div></div>
+        <figcaption><h3>Everyone pulling the same way</h3><p>See what every coach is working on, so you know how to help at home and nobody pulls your kid in two directions.</p></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone" aria-hidden="true"><div class="notch"></div><div class="in">
+          <div class="pw"><div class="av">J</div><div><div class="nm">Jordan, 10</div><div class="sub">Rec · Travel · Lessons · Strength</div></div></div>
+          <div class="card"><div class="k">Arm · last 7 days</div><div class="big">82<small>pitches, every team</small></div>
+            <div class="bars"><div class="bar"><span>Travel</span><b style="width:100%"></b><span>38</span></div><div class="bar"><span>Rec</span><b style="width:63%"></b><span>24</span></div><div class="bar"><span>Pitching lesson</span><b style="width:53%"></b><span>20</span></div></div></div>
+          <div class="card"><div class="t">Resting through Monday</div><div class="m">Every coach sees the same total before they plan the next outing.</div></div>
+          <div class="card"><div class="k">The trend</div><div class="bars"><div class="bar"><span>4 weeks ago</span><b style="width:70%"></b><span>58</span></div><div class="bar"><span>Last week</span><b style="width:90%"></b><span>75</span></div></div></div>
+        </div></div>
+        <figcaption><h3>Know when to say "rest"</h3><p>Every pitch from every team adds up to one total, so you can protect their arm with confidence, and every coach sees it too.</p></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="phone" aria-hidden="true"><div class="notch"></div><div class="in">
+          <div class="pw"><div class="av">J</div><div><div class="nm">My progress</div><div class="sub">You vs. you. Nobody else.</div></div></div>
+          <div class="card"><div class="big">5<small>weeks in a row</small></div><div class="m">Putting in the work since March</div>
+            <div class="wk"><span>M<em class="s"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></em></span><span>T<em class="s"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></em></span><span>W<em>·</em></span><span>T<em class="s"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></em></span><span>F<em class="s"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></em></span><span>S<em>·</em></span><span>S<em></em></span></div></div>
+          <div class="card"><div class="k">Exit velo <span class="pill">NEW BEST</span></div><div class="big">56<small>mph</small></div><div class="m">Up 4 since February</div></div>
+          <div class="card"><div class="k">Throwing</div><div class="big">47<small>mph</small></div><div class="m">Holding steady</div></div>
+        </div></div>
+        <figcaption><h3>Watch them grow, and so do they</h3><p>Your player sees their work pay off against their own past, which keeps them hungry and loving the game.</p></figcaption>
+      </figure>
+    </div>
+    <p class="note">Coaches and trainers get a view of their own, too. Early designs; details will change as we build.</p>
+  </div>
 </section>
 
 <section class="band who" id="who">
@@ -369,7 +453,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   const people = [
     ['star', 'Players', "The star of the show, from T-ball to high school. The work is theirs, and as they grow, so does their say in it.", 'star'],
-    ['home', 'Families', "The parents and guardians who drive to every field, pay for the lessons and want to know it's all adding up."],
+    ['home', 'Families', "The parents and guardians who drive to every field and pay for the lessons. Finally, one place to see it all adding up, and to help at home."],
     ['team', 'Coaches', 'Rec, travel and school coaches, many of them volunteers, who want to know what their players are working on everywhere else.'],
     ['bat', 'Trainers', 'Hitting, pitching, fielding, speed and strength coaches who want their work to carry over to game day.']
   ];
