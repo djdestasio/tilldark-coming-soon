@@ -183,6 +183,21 @@ footer a{color:var(--moon)}
 @media(max-width:560px){.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.socials a{justify-content:center;padding-inline:8px}}
 html{background:var(--navy)}
 
+/* persona links */
+nav .dd{position:relative}
+nav .ddm{display:none;position:absolute;top:100%;left:-14px;min-width:250px;background:#0a2a48;border:1px solid #1e4569;border-radius:12px;padding:8px;box-shadow:0 14px 30px rgba(0,0,0,.4);z-index:6}
+nav .dd:hover .ddm,nav .dd:focus-within .ddm{display:grid}
+nav .dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}
+nav .ddm a{padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav .ddm a:hover{background:#10385a}
+.hero .forwho{margin-top:8px;font-size:14px;color:#a9b8c8}
+.hero .forwho a{color:var(--amber)}
+a.person{text-decoration:none;transition:border-color .15s,transform .15s}
+a.person:hover{border-color:var(--amber);transform:translateY(-2px)}
+.person .more{margin-top:4px;color:var(--amber);font-weight:700;font-size:15px}
+footer .pl{flex-basis:100%;order:-1;font-size:14.5px}
+footer .pl a{color:var(--cream);text-decoration:none;font-weight:600}
+
 /* layout rebalance */
 .mission .wrap{grid-template-columns:1fr;gap:clamp(36px,5vw,56px)}
 .mission .wrap>div:first-child{max-width:880px}
@@ -248,7 +263,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="brand" href="#top"><img src="avatar-navy-160.png" alt="">Till Dark</a>
     <div class="links">
       <a href="#why">Why</a>
-      <a href="#who">Who it's for</a>
+      <div class="dd"><a href="#who" aria-haspopup="true">Who it's for <span aria-hidden="true">▾</span></a><div class="ddm"><a href="/parents/">For parents</a><a href="/career-coaches/">For career coaches</a><a href="/volunteer-coaches/">For volunteer coaches</a></div></div>
       <a href="#mission">What we believe</a>
       <a href="#name">The name</a>
     </div>
@@ -267,6 +282,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a class="btn pri" href="#join">Join the waitlist</a>
       </div>
       <p class="small">Coming soon: an app for players, families and coaches.</p>
+      <p class="forwho">See how it helps <a href="/parents/">parents</a>, <a href="/career-coaches/">career coaches</a> and <a href="/volunteer-coaches/">volunteer coaches</a>.</p>
     </div>
     <div class="art">
       <img src="logo-dark-1200.png" width="1200" height="1200" alt="Till Dark badge: a ball hit from a moonlit ballpark climbs past the full moon toward the stars, over the words Till Dark and End on a good one.">
@@ -411,6 +427,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer>
   <div class="wrap">
     <span class="b"><img src="avatar-navy-160.png" alt="">Till Dark</span>
+    <p class="pl"><a href="/parents/">For parents</a> · <a href="/career-coaches/">For career coaches</a> · <a href="/volunteer-coaches/">For volunteer coaches</a></p>
     <p>A player development app for baseball and softball. <a href="https://tilldark.app">tilldark.app</a> · © 2026 Till Dark</p>
   </div>
 </footer>
@@ -485,11 +502,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   const people = [
     ['star', 'Players', "The star of the show, from T-ball to high school. The work is theirs, and as they grow, so does their say in it.", 'star'],
-    ['home', 'Families', "The parents and guardians who drive to every field and pay for the lessons. Finally, one place to see it all adding up, and to help at home."],
-    ['team', 'Coaches', 'Rec, travel and school coaches, many of them volunteers, who want to know what their players are working on everywhere else.'],
-    ['bat', 'Trainers', 'Hitting, pitching, fielding, speed and strength coaches who want their work to carry over to game day.']
+    ['home', 'Families', "The parents and guardians who drive to every field and pay for the lessons. Finally, one place to see it all adding up, and to help at home.", '', '/parents/', 'For parents'],
+    ['bat', 'Career coaches', 'School, team and travel coaches and private trainers who want their work to carry over to every team and every game.', '', '/career-coaches/', 'For career coaches'],
+    ['team', 'Volunteer coaches', 'The coaches with a day job and a full roster who want to know where each kid stands and what they work on everywhere else.', '', '/volunteer-coaches/', 'For volunteer coaches']
   ];
-  document.getElementById('people').innerHTML = people.map(([i, h, p, c]) => `<div class="person ${c || ''}">${svg(i)}<h3>${h}</h3><p>${p}</p></div>`).join('');
+  document.getElementById('people').innerHTML = people.map(([i, h, p, c, u, t]) => u ? `<a class="person link" href="${u}">${svg(i)}<h3>${h}</h3><p>${p}</p><span class="more">${t} <span aria-hidden="true">→</span></span></a>` : `<div class="person ${c || ''}">${svg(i)}<h3>${h}</h3><p>${p}</p></div>`).join('');
 
   const beliefs = [
     ['The player is the star', "Families start the profile and the kid stays at the center, with more say every year until it's fully theirs."],
