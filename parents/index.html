@@ -65,7 +65,8 @@ p{margin:0}
 .night :focus-visible,nav :focus-visible{outline-color:var(--amber)}
 
 nav{position:sticky;top:0;z-index:5;background:var(--navy);color:var(--cream);border-bottom:1px solid #1e4569}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
+nav{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 nav .brand{display:flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;font:800 19px var(--slab);margin-right:auto}
 nav .brand img{width:42px;height:42px;border-radius:50%}
 nav .links{display:flex;gap:22px}
