@@ -473,27 +473,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.getElementById('socials').innerHTML = socials.map(([n, u]) => `<a href="${u}" rel="noopener">${n}</a>`).join('');
 }
 {
+  // The app keeps the waitlist and tells Loops about each signup. ?waitlist=test saves to
+  // the test app instead, which emails nobody.
+  const query = new URLSearchParams(location.search);
+  const isTest = query.get('waitlist') === 'test';
+  const APP = isTest ? 'https://scrimmage.tilldark.app' : 'https://play.tilldark.app';
+  const ROLES = { 'Parent': 'parent', 'Coach or trainer': 'coach', 'Player 13+': 'player', 'Organization': 'organization' };
+  // The link that brought them, or else this page.
+  const source = query.get('from') || query.get('utm_source') || 'tilldark.app' + location.pathname.replace(/\/$/, '');
+  // Loops takes the signup when the app can't. Someone then adds it to the app by hand.
   // Loops form endpoint ID: Loops > Forms > your form > Settings > "Form Endpoint" (the last part of that URL).
   const LOOPS_FORM_ID = 'cmxrv5px803ur0k3ktmp9ufqy';
   const LOOPS_LIST_ID = 'cmxrvtz5834ld0kzmf4ye46hd'; // Waitlist (public list)
   const f = document.getElementById('wl'), msg = document.getElementById('wl-msg'), btn = f.querySelector('button');
   const say = (t, c) => { msg.textContent = t; msg.className = 'wl-msg ' + (c || ''); };
+  const saveInApp = async ({ email, role, zip }) => {
+    const signup = { email, source, role: ROLES[role], zip: zip || undefined };
+    try {
+      const r = await fetch(APP + '/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(signup), signal: AbortSignal.timeout(10000) });
+      return r.ok ? 'saved' : r.status === 400 ? 'refused' : 'unavailable';
+    } catch { return 'unavailable'; }
+  };
+  const saveInLoops = async ({ email, role, zip }) => {
+    const body = new URLSearchParams({ email, source: 'tilldark.app (not in the app)', mailingLists: LOOPS_LIST_ID });
+    if (role) body.set('userGroup', role);
+    if (zip) body.set('zipCode', zip);
+    const r = await fetch('https://app.loops.so/api/newsletter-form/' + LOOPS_FORM_ID, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    if (r.status === 429) throw new Error('Too many tries just now. Please wait a minute and try again.');
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.success) throw new Error(d.message || 'Something went wrong. Please try again.');
+  };
+  if (isTest) say('This is a test. It saves to the test app, and nobody is emailed.');
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const email = f.email.value.trim(), role = f.userGroup.value, zip = f.zip.value.trim();
     if (f.website.value) return;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Please enter a valid email address.', 'err'); f.email.focus(); return; }
     if (zip && !/^\d{5}(-?\d{4})?$/.test(zip)) { say('Please enter a 5-digit ZIP code, or leave it blank.', 'err'); f.zip.focus(); return; }
-    if (!LOOPS_FORM_ID) { say('Preview only: the waitlist isn\u2019t connected yet, so nothing was sent.', 'err'); return; }
     btn.disabled = true; say('Adding you\u2026');
-    const body = new URLSearchParams({ email, source: 'tilldark.app', mailingLists: LOOPS_LIST_ID });
-    if (role) body.set('userGroup', role);
-    if (zip) body.set('zipCode', zip.slice(0, 5));
+    const signup = { email, role, zip: zip.slice(0, 5) };
     try {
-      const r = await fetch('https://app.loops.so/api/newsletter-form/' + LOOPS_FORM_ID, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
-      if (r.status === 429) throw new Error('Too many tries just now. Please wait a minute and try again.');
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.success) throw new Error(d.message || 'Something went wrong. Please try again.');
+      const result = await saveInApp(signup);
+      if (result === 'refused') throw new Error('Please check your email address and try again.');
+      if (isTest) { say(result === 'saved' ? 'Test signup saved. Nobody is emailed.' : 'The test app didn\u2019t answer.', result === 'saved' ? '' : 'err'); btn.disabled = false; return; }
+      if (result === 'unavailable') await saveInLoops(signup);
       (window.dataLayer = window.dataLayer || []).push({ event: 'waitlist_signup', signup_role: role || 'unspecified' });
       document.getElementById('wl-wrap').innerHTML = '<div class="done" tabindex="-1" id="wl-done"><h3>You\u2019re on the list.</h3><p>Thanks for being here early. Look for a welcome email from <strong>dom@hey.tilldark.app</strong> in the next few minutes.</p><p class="tip">Don\u2019t see it? Check your spam or promotions folder and mark it \u201cnot spam,\u201d or add us to your contacts so you don\u2019t miss updates. Until then, play till dark, and end on a good one.</p></div>';
       document.getElementById('wl-done').focus();
